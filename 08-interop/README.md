@@ -261,8 +261,7 @@ guide on Zephyr's documentation.
 
 #### Setting up the RIOT node
 
-1. Flash the [gnrc_networking] example or the [gnrc_udp] test to the iotlab-m3 board
-   test.
+1. Flash the [gnrc_networking] example to the iotlab-m3 board test.
 2. Set the channel and PAN ID to the same values as the Zephyr node:
    ```sh
    # On iotlab-m3:riot node
@@ -275,10 +274,9 @@ guide on Zephyr's documentation.
    success: set network identifier on interface 6 to 0xabcd
    ```
 3. The UDP echo server application on the Zephyr node will be listening on port
-   4242, and echoing to the source port of the incoming packet. As both
-   [gnrc_networking] example and [gnrc_udp] test applications use the
-   destination port as the source port for the `udp send` command, we need to
-   start a server on port 4242:
+   4242, and echoing to the source port of the incoming packet. In the
+   [gnrc_networking] example you can use the `-p` parameter to set the source port
+   for the `udp send` command. We need to start a server on port 4242:
 
    ```sh
    # On iotlab-m3:riot node
@@ -292,27 +290,11 @@ guide on Zephyr's documentation.
 
    ```sh
    # On iotlab-m3:riot node
-   > udp send fe80::d419:100:7ae4:9b3b 4242 "RIOT Testing!"
-   udp send fe80::9c1a:100:42e5:9b3b 4242 "RIOT Testing!"
-   Success: sent 13 byte(s) to [fe80::9c1a:100:42e5:9b3b]:4242
-   PKTDUMP: data received:
-   ~~ SNIP  0 - size:  13 byte, type: NETTYPE_UNDEF (0)
+   > udp send [fe80::d419:100:7ae4:9b3b]:4242 "RIOT Testing!" -p 4242
+   udp send [fe80::9c1a:100:42e5:9b3b]:4242 "RIOT Testing!" -p 4242
+   Success: sent 13 byte(s) to [fe80::9c1a:100:42e5:9b3b]:4242 from port 4242
+   Received UDP data from [fe80::9442:dfff:fe7f:9d7f%7]:4242
    00000000  52  49  4F  54  20  54  65  73  74  69  6E  67  21
-   ~~ SNIP  1 - size:   8 byte, type: NETTYPE_UDP (4)
-      src-port:  4242  dst-port:  4242
-      length: 21  cksum: 0xee9e
-   ~~ SNIP  2 - size:  40 byte, type: NETTYPE_IPV6 (2)
-   traffic class: 0x00 (ECN: 0x0, DSCP: 0x00)
-   flow label: 0x00000
-   length: 21  next header: 17  hop limit: 64
-   source address: fe80::9c1a:100:42e5:9b3b
-   destination address: fe80::30a9:fa65:106b:1114
-   ~~ SNIP  3 - size:  24 byte, type: NETTYPE_NETIF (-1)
-   if_pid: 7  rssi: -43  lqi: 255
-   flags: 0x0
-   src_l2addr: 9E:1A:01:00:42:E5:9B:3B
-   dst_l2addr: 32:A9:FA:65:10:6B:11:14
-   ~~ PKT    -  4 snips, total size:  85 byte
    ```
 
 Task #12 - ICMPv6 echo between Border Router with WiFi uplink to named Internet host
