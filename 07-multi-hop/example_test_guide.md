@@ -9,10 +9,11 @@ node1 <-> node2 <-> node3 <-> node4_
 # Task 1 and 2 Setup
 1. First build the firmware for all the nodes
    ```sh
-   export CFLAGS=-DCONFIG_GNRC_PKTBUF_SIZE=8192
-   export USEMODULE=gnrc_ipv6_ext_frag \
-                    shell_cmd_udp_send_generated \
-                    shell_cmd_gnrc_pktbuf
+   export CFLAGS="-DCONFIG_GNRC_PKTBUF_SIZE=8192"
+   USEMODULE="gnrc_ipv6_ext_frag "
+   USEMODULE="${USEMODULE}shell_cmd_udp_send_generated "
+   USEMODULE="${USEMODULE}shell_cmd_gnrc_pktbuf"
+   export USEMODULE
    make -C examples/networking/gnrc/networking BOARD=iotlab-m3 clean all
    ```
 1. Open 4 instances of nodes physically close together
@@ -67,13 +68,15 @@ No leaks in the packet buffer (check with `pktbuf`).
 # Task 3 and 4 Setup
 1. First build the firmware for all the nodes
    ```sh
-   export CFLAGS=-DCONFIG_GNRC_PKTBUF_SIZE=8192 \
-                 -DCONFIG_SHELL_CMD_UDP_BUFSIZE=2048 \
-                 -DCONFIG_GNRC_NETIF_PKTQ_POOL_SIZE=32
-   export USEMODULE=gnrc_ipv6_ext_frag \
-                    l2filter_whitelist \
-                    shell_cmd_udp_send_generated \
-                    shell_cmd_gnrc_pktbuf
+   CFLAGS="-DCONFIG_GNRC_PKTBUF_SIZE=8192"
+   CFLAGS="${CFLAGS} -DCONFIG_SHELL_CMD_UDP_BUFSIZE=2048"
+   CFLAGS="${CFLAGS} -DCONFIG_GNRC_NETIF_PKTQ_POOL_SIZE=32"
+   export CFLAGS
+   USEMODULE="gnrc_ipv6_ext_frag"
+   USEMODULE="${USEMODULE} l2filter_whitelist"
+   USEMODULE="${USEMODULE} shell_cmd_udp_send_generated"
+   USEMODULE="${USEMODULE} shell_cmd_gnrc_pktbuf"
+   export USEMODULE
    make -C examples/networking/gnrc/networking BOARD=iotlab-m3 clean all
    ```
 1. Flash all nodes with with the l2filter_whitelist module firmware
@@ -125,10 +128,10 @@ Task #04 - UDP on iotlab-m3 with three hops (RPL route)
 Sending UDP between two iotlab-m3 nodes over three hops with RPL generated routes.
 
 1. Follow Task 3 and 4 setup
-1. Start a udp server on root node, Node 1:`udp server start 1234`
-1. Start a udp server on the other node, Node 4:`udp server start 4321`
-1. Send 100 packets to the other node from the root node, Node 1:`udp send abcd::<other node global address> 4321 50 100 100000`
-1. Send 100 packets to the other node from the root node, Node 4:`udp send abcd::1 1234 50 100 100000`
+1. Start a udp server on root node, Node 1:`udp server start 1234 -s`
+1. Start a udp server on the other node, Node 4:`udp server start 4321 -s`
+1. Send 100 packets to the other node from the root node, Node 1:`udp send [abcd::<other node global address>]:4321 -d 50 100 100000`
+1. Send 100 packets to the other node from the root node, Node 4:`udp send [abcd::1]:1234 -d 50 100 100000`
 
 ### Result
 
@@ -142,10 +145,10 @@ Task #05 (Experimental) - UDP with large payload on iotlab-m3 with three hops (R
 Sending UDP between two iotlab-m3 nodes over three hops with RPL generated routes.
 
 1. Follow Task 3 and 4 setup
-1. Start a udp server on root node, Node 1:`udp server start 1234`
-1. Start a udp server on the other node, Node 4:`udp server start 4321`
-1. Send 60 packets to the other node from the root node, Node 1:`udp send abcd::<other node global address> 4321 2048 60 1000000`
-1. Send 60 packets to the other node from the root node, Node 4:`udp send abcd::1 1234 2048 60 1000000`
+1. Start a udp server on root node, Node 1:`udp server start 1234 -s`
+1. Start a udp server on the other node, Node 4:`udp server start 4321 -s`
+1. Send 60 packets to the other node from the root node, Node 1:`udp send [abcd::<other node global address>]:4321 -d 2048 60 1000000`
+1. Send 60 packets to the other node from the root node, Node 4:`udp send [abcd::1]:1234 -d 2048 60 1000000`
 
 ### Result
 
