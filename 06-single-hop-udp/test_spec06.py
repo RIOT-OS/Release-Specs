@@ -88,7 +88,7 @@ def test_task02(riot_ctrl):
 def test_task03(riot_ctrl):
     node = riot_ctrl(0, APP, Shell, port="tap0", modules=USEMODULE, cflags=CFLAGS)
     node.udp_client_send(
-        "fe80::db:b7ec", 1337, count=1000, delay_us=1_000_000, payload=8
+        "fe80::db:b7ec", 1337, count=1000, delay_us=0, payload=8
     )
     check_pktbuf(node)
 
