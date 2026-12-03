@@ -54,10 +54,10 @@ Task #02 - UDP on iotlab-m3 with three hops (static route)
 Sending UDP between two iotlab-m3 nodes over three hops with static routes.
 
 1. Follow Task 1 and 2 setup
-2. Start a udp server on node 1, Node 1:`udp server start 1234`
-3. Start a udp server on node 4, Node 4:`udp server start 4321`
-4. Send 100 packets to node 4 from node 1, Node 1:`udp send abcd::2 4321 50 100 100000`
-5. Send 100 packets to node 1 from node 4, Node 4:`udp send abcd::1 1234 50 100 100000`
+2. Start a udp server on node 1, Node 1:`udp server start 1234 -s`
+3. Start a udp server on node 4, Node 4:`udp server start 4321 -s`
+4. Send 100 packets to node 4 from node 1, Node 1:`udp send abcd::2 4321 -d 50 100 100000`
+5. Send 100 packets to node 1 from node 4, Node 4:`udp send abcd::1 1234 -d 50 100 100000`
 
 ### Result
 
