@@ -275,7 +275,7 @@ guide on Zephyr's documentation.
    ```
 3. The UDP echo server application on the Zephyr node will be listening on port
    4242, and echoing to the source port of the incoming packet. As the
-   [gnrc_networking] example use the destination port as the source port for
+   [gnrc_networking] example uses the destination port as the source port for
    the `udp send` command, we need to start a server on port 4242:
 
    ```sh
