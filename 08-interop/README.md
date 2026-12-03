@@ -290,27 +290,11 @@ guide on Zephyr's documentation.
 
    ```sh
    # On iotlab-m3:riot node
-   > udp send fe80::d419:100:7ae4:9b3b 4242 "RIOT Testing!"
-   udp send fe80::9c1a:100:42e5:9b3b 4242 "RIOT Testing!"
+   > udp send [fe80::d419:100:7ae4:9b3b]:4242 "RIOT Testing!"
+   udp send [fe80::9c1a:100:42e5:9b3b]:4242 "RIOT Testing!"
    Success: sent 13 byte(s) to [fe80::9c1a:100:42e5:9b3b]:4242
-   PKTDUMP: data received:
-   ~~ SNIP  0 - size:  13 byte, type: NETTYPE_UNDEF (0)
+   Received UDP data from [fe80::9442:dfff:fe7f:9d7f%7]:4242
    00000000  52  49  4F  54  20  54  65  73  74  69  6E  67  21
-   ~~ SNIP  1 - size:   8 byte, type: NETTYPE_UDP (4)
-      src-port:  4242  dst-port:  4242
-      length: 21  cksum: 0xee9e
-   ~~ SNIP  2 - size:  40 byte, type: NETTYPE_IPV6 (2)
-   traffic class: 0x00 (ECN: 0x0, DSCP: 0x00)
-   flow label: 0x00000
-   length: 21  next header: 17  hop limit: 64
-   source address: fe80::9c1a:100:42e5:9b3b
-   destination address: fe80::30a9:fa65:106b:1114
-   ~~ SNIP  3 - size:  24 byte, type: NETTYPE_NETIF (-1)
-   if_pid: 7  rssi: -43  lqi: 255
-   flags: 0x0
-   src_l2addr: 9E:1A:01:00:42:E5:9B:3B
-   dst_l2addr: 32:A9:FA:65:10:6B:11:14
-   ~~ PKT    -  4 snips, total size:  85 byte
    ```
 
 Task #12 - ICMPv6 echo between Border Router with WiFi uplink to named Internet host
