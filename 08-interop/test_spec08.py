@@ -127,12 +127,12 @@ def test_task08(riot_ctrl):
 
     gnrc_node.udp_server_start(61616)
     lwip_node.udp_client_send(gnrc_addr, 61616, "012345678abcdef")
-    packet_loss = gnrc_node.udp_server_check_output(count=1, delay_us=0)
+    packet_loss = gnrc_node.udp_server_check_output()
     assert packet_loss == 0
     gnrc_node.udp_server_stop()
 
     lwip_node.udp_server_start(61617)
     gnrc_node.udp_client_send(lwip_addr, 61617, "01234567")
-    packet_loss = lwip_node.udp_server_check_output(count=1, delay_us=0)
+    packet_loss = lwip_node.udp_server_check_output()
     assert packet_loss == 0
     lwip_node.udp_server_stop(61617)
