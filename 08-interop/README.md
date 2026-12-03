@@ -290,7 +290,7 @@ guide on Zephyr's documentation.
 
    ```sh
    # On iotlab-m3:riot node
-   > udp send [fe80::d419:100:7ae4:9b3b]:4242 "RIOT Testing!"
+   > udp send [fe80::d419:100:7ae4:9b3b]:4242 "RIOT Testing!" -p 4242
    udp send [fe80::9c1a:100:42e5:9b3b]:4242 "RIOT Testing!"
    Success: sent 13 byte(s) to [fe80::9c1a:100:42e5:9b3b]:4242
    Received UDP data from [fe80::9442:dfff:fe7f:9d7f%7]:4242
