@@ -274,9 +274,9 @@ guide on Zephyr's documentation.
    success: set network identifier on interface 6 to 0xabcd
    ```
 3. The UDP echo server application on the Zephyr node will be listening on port
-   4242, and echoing to the source port of the incoming packet. As the
-   [gnrc_networking] example uses the destination port as the source port for
-   the `udp send` command, we need to start a server on port 4242:
+   4242, and echoing to the source port of the incoming packet. In the
+   [gnrc_networking] example you can use the `-p` parameter to set the source port
+   for the `udp send` command. We need to start a server on port 4242:
 
    ```sh
    # On iotlab-m3:riot node
@@ -291,8 +291,8 @@ guide on Zephyr's documentation.
    ```sh
    # On iotlab-m3:riot node
    > udp send [fe80::d419:100:7ae4:9b3b]:4242 "RIOT Testing!" -p 4242
-   udp send [fe80::9c1a:100:42e5:9b3b]:4242 "RIOT Testing!"
-   Success: sent 13 byte(s) to [fe80::9c1a:100:42e5:9b3b]:4242
+   udp send [fe80::9c1a:100:42e5:9b3b]:4242 "RIOT Testing!" -p 4242
+   Success: sent 13 byte(s) to [fe80::9c1a:100:42e5:9b3b]:4242 from port 4242
    Received UDP data from [fe80::9442:dfff:fe7f:9d7f%7]:4242
    00000000  52  49  4F  54  20  54  65  73  74  69  6E  67  21
    ```
