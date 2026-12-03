@@ -136,7 +136,7 @@ Task #07 (Experimental) - ICMPv6 multicast echo with samr21-xpro/zero + xbee
 ICMPv6 echo request/reply exchange between a `samr21-xpro` a `arduino-zero`
 
 1. Flash the `arduino-zero` with the
-`USEMODULE=xbee BOARD=arduino-zero make flash` command
+`USEMODULE="$USEMODULE xbee" BOARD=arduino-zero make flash` command
 2. Set the channel on the both dest and src to 17 `ifconfig 6 set chan 17`
 3. Ping from the src to the dest `ping -c 1000 -i 150 -s 50 ff02::1`
 4. Record the packet loss and timings, it should be less then 10%
@@ -153,7 +153,7 @@ Task #08 (Experimental) - ICMPv6 echo with samr21-xpro/zero + xbee
 ICMPv6 echo request/reply exchange between a `samr21-xpro` a `arduino-zero`
 
 1. Flash the `arduino-zero` with the
-`USEMODULE=xbee BOARD=arduino-zero make flash` command
+`USEMODULE="$USEMODULE xbee" BOARD=arduino-zero make flash` command
 2. Ping from the src to the dest `ping -c 1000 -i 350 -s 100 <ll_addr>`
 3. Record the packet loss and timings, it should be less then 10%
 4. check the packet buffer with `pktbuf`
