@@ -88,8 +88,8 @@ def test_task03(riot_ctrl):
     'nodes', [pytest.param(['native'] * TASK05_NODES)], indirect=['nodes']
 )
 def test_task04(riot_ctrl, log_nodes):
+    node = riot_ctrl(0, APP, Shell, port='tap0', modules=USEMODULE, cflags=CFLAGS)
     try:
-        node = riot_ctrl(0, APP, Shell, port='tap0', modules=USEMODULE, cflags=CFLAGS)
         pingers = [pexpect.replwrap.bash() for _ in range(10)]
 
         _, pinged_addr = lladdr(node.ifconfig_list())
