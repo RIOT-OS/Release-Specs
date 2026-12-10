@@ -125,7 +125,6 @@ def test_task04(riot_ctrl, log_nodes):
         node.riotctrl.make_run(["clean"])
 
 
-@pytest.mark.xfail(reason="See https://github.com/RIOT-OS/RIOT/issues/12565")
 @pytest.mark.skipif(
     not bridged([f"tap{i}" for i in range(TASK05_NODES)]),
     reason="tap0 to tap10 are not bridged",
