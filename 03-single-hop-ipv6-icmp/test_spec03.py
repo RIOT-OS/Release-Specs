@@ -1,4 +1,5 @@
 import sys
+import time
 
 import pexpect
 import pexpect.replwrap
@@ -162,6 +163,8 @@ def test_task05(nodes, riot_ctrl):
         futures.append(finish_task05(pinger, out))
     timeout_futures(futures, 60 * 60)
 
+    # give neighbor cache queue time to empty itself out
+    time.sleep(60)
     check_pktbuf(*nodes)
 
 
