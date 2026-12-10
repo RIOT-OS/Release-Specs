@@ -7,7 +7,7 @@ import pytest
 from riotctrl_shell.gnrc import GNRCICMPv6Echo, GNRCPktbufStats
 from riotctrl_shell.netif import Ifconfig
 
-from testutils.asyncio import wait_for_futures, timeout_futures
+from testutils.asyncio import timeout_futures
 from testutils.native import bridged, bridge, get_ping_cmd, interface_exists
 from testutils.shell import ping6, lladdr, check_pktbuf
 
@@ -160,7 +160,7 @@ def test_task05(nodes, riot_ctrl):
             pinged_addr, count=100000, interval=0, packet_size=1452, async_=True
         )
         futures.append(finish_task05(pinger, out))
-    wait_for_futures(futures)
+    timeout_futures(futures, 60 * 60)
 
     check_pktbuf(*nodes)
 
