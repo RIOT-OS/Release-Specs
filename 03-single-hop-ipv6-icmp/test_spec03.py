@@ -1,4 +1,5 @@
 import sys
+import time
 
 import pexpect
 import pexpect.replwrap
@@ -7,7 +8,7 @@ import pytest
 from riotctrl_shell.gnrc import GNRCICMPv6Echo, GNRCPktbufStats
 from riotctrl_shell.netif import Ifconfig
 
-from testutils.asyncio import wait_for_futures, timeout_futures
+from testutils.asyncio import timeout_futures
 from testutils.native import bridged, bridge, get_ping_cmd, interface_exists
 from testutils.shell import ping6, lladdr, check_pktbuf
 
@@ -124,7 +125,6 @@ def test_task04(riot_ctrl, log_nodes):
         node.riotctrl.make_run(["clean"])
 
 
-@pytest.mark.xfail(reason="See https://github.com/RIOT-OS/RIOT/issues/12565")
 @pytest.mark.skipif(
     not bridged([f"tap{i}" for i in range(TASK05_NODES)]),
     reason="tap0 to tap10 are not bridged",
@@ -160,8 +160,10 @@ def test_task05(nodes, riot_ctrl):
             pinged_addr, count=100000, interval=0, packet_size=1452, async_=True
         )
         futures.append(finish_task05(pinger, out))
-    wait_for_futures(futures)
+    timeout_futures(futures, 60 * 60)
 
+    # give neighbor cache queue time to empty itself out
+    time.sleep(60)
     check_pktbuf(*nodes)
 
 
