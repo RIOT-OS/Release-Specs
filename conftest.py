@@ -322,7 +322,7 @@ def update_env(node, modules=None, cflags=None, port=None, termflags=None, extra
         node.env['USEMODULE'] = ' '.join(str(m) for m in modules)
     elif modules is not None:
         node.env['USEMODULE'] = modules
-    if "USEMODULE" in node.env and os.environ.get('BUILD_IN_DOCKER', 0) == '1':
+    if "USEMODULE" in node.env and os.environ.get('BUILD_IN_DOCKER', '0') == '1':
         # workaround to inject USEMODULE into docker container
         # see: https://github.com/RIOT-OS/RIOT/issues/14504
         node.env['DOCKER_ENVIRONMENT_CMDLINE'] = (
@@ -330,7 +330,7 @@ def update_env(node, modules=None, cflags=None, port=None, termflags=None, extra
             + f" -e 'USEMODULE={node.env['USEMODULE']}'"
         )
     node.env['DEFAULT_PAN_ID'] = DEFAULT_PAN_ID
-    if os.environ.get('BUILD_IN_DOCKER', 0) == '1':
+    if os.environ.get('BUILD_IN_DOCKER', '0') == '1':
         node.env['DOCKER_ENVIRONMENT_CMDLINE'] = (
             node.env.get('DOCKER_ENVIRONMENT_CMDLINE', '')
             + f" -e 'DEFAULT_PAN_ID={node.env['DEFAULT_PAN_ID']}'"
